@@ -4,7 +4,8 @@ defmodule Issues.GithubIssues do
     |> handle_response
   end
  
-  def handle_response({:ok, 200, _, body}) do
-     {:ok, body}  
+  def handle_response({_, status_code, _, body}) do
+      status_code |> check_for_error(),
+      body |> Json.decode!()
   end
 end
